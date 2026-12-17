@@ -1,6 +1,6 @@
 # plexus-desktop
 
-A locus mounts the desktop service on each paired Plexus connection. One shared policy per computer controls one interactive viewer and independently authorized observers. The same mount serves `desktop`, `turn` and `transfer`.
+A locus mounts the desktop service on each paired Plexus connection. Locus selects a policy by device. The policy checks grants before capture and input. The same mount serves `desktop`, `turn` and `transfer`.
 
 ```text
 local owner ── grant / revoke ──▶ Policy
@@ -117,7 +117,7 @@ new automation input. Independently granted observers can still see the screen.
 Recent frames temporarily replaces the live picture. Close it to return.
 
 On Linux, automation requires a native X11 display with XTest. Launch one
-Locus process and the target applications inside each `locus/desktop/virtual-display PROGRAM [ARGS...]`
+Locus process and the target applications inside each `../plexus-desktop/virtual-display PROGRAM [ARGS...]`
 session. Each gets its own authenticated display and private accessibility
 bus. Use a unique Locus data directory per session. This isolates graphics
 and accessibility only. Processes still share their Unix user's files.
@@ -132,7 +132,7 @@ run the supervised editor test with GTK 3, Chromium and Pillow installed.
 
 ```sh
 AXON_BIN=/path/to/axon/target/debug/axon MENGER_LAYERS_ROOT=/path/to/menger-layers \
-  CHAT_TEST_XVNC=/path/to/Xtigervnc locus/desktop/check-observations --agent
+  CHAT_TEST_XVNC=/path/to/Xtigervnc ../plexus-desktop/check-observations --agent
 ```
 
 ### Checking the contract
@@ -140,9 +140,9 @@ AXON_BIN=/path/to/axon/target/debug/axon MENGER_LAYERS_ROOT=/path/to/menger-laye
 From the relay workspace, build the workspace, check service and generated browser client as in `check/run.sh`. Then run the following commands. The first two inspect the paired schema without granting access. The last runs the Rust clients and a paired browser against a disposable X display. It requires Chromium and Xtigervnc.
 
 ```sh
-cargo build --locked --manifest-path locus/Cargo.toml --target-dir target -p plexus-locus --example echo-ir
+cargo build --locked --manifest-path ../plexus-locus/Cargo.toml --target-dir target -p plexus-locus --example echo-ir
 axon --run "$PWD/target/debug/examples/echo-ir --stdio" desktop
-CHAT_TEST_XVNC=/path/to/Xtigervnc locus/desktop/check-observations --browser
+CHAT_TEST_XVNC=/path/to/Xtigervnc ../plexus-desktop/check-observations --browser
 ```
 
 ## Screen providers
@@ -158,4 +158,4 @@ Build with exactly one Cargo feature matching the target. Linux is the default. 
 
 Native capture encodes VP8 in the Locus process. Linux operators can still configure an external provider with `RELAY_DESKTOP_PROVIDER` or a private `desktop.sock` under the policy directory. These take precedence. Failure or refusal ends the request without switching screens.
 
-Run `cargo test --locked --manifest-path locus/Cargo.toml -p plexus-desktop` from the workspace. The paired Chromium suite in `check/desktop.test.mjs` uses a simulated screen. See `menger-layers/installer/native.md` for single-platform release builds.
+Run `cargo test --locked --manifest-path ../plexus-desktop/Cargo.toml -p plexus-desktop` from the workspace. The paired Chromium suite in `check/desktop.test.mjs` uses a simulated screen. See `menger-layers/installer/native.md` for single-platform release builds.
